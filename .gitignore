@@ -13,3 +13,7 @@ openlane/runs/
 .DS_Store
 pdk_report.txt
 build/
+pdk_detail*.txt
+pdk_report*.txt
+pdk_detail*.txt
+pdk_report*.txt
