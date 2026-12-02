@@ -1,0 +1,13 @@
+# simulation / build outputs
+test/sim_*
+test/*.log
+test/results.csv
+*.vcd
+*.fst
+*.out
+obj_dir/
+# flow outputs (regenerate with the flow; commit only what the shuttle asks for)
+runs/
+openlane/runs/
+*.swp
+.DS_Store

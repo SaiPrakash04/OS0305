@@ -1,0 +1,13 @@
+{
+  "DESIGN_NAME": "OS0305_top",
+  "VERILOG_FILES": [
+    "dir::../src/OS0305_top.v",
+    "dir::../src/OS0305.v",
+    "dir::../src/fa.v",
+    "dir::../src/appr_comp.v",
+    "dir::../src/conv_comp.v"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 20,
+  "_comment": "Minimal template. Select the PDK on the command line and add die size/pin/IO settings your shuttle requires."
+}

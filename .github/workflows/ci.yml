@@ -1,0 +1,30 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y iverilog verilator
+      - name: Lint
+        run: make -C test lint
+      - name: Wiring check (adder-tree weights)
+        run: make -C test wiring
+      - name: Registered wrapper check
+        run: make -C test top
+      - name: Single-file release builds and matches
+        run: |
+          make -C test single
+          git diff --exit-code release/OS0305_all.v
+      - name: Exhaustive multiplier test + error metrics
+        run: make -C test test
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sim-logs
+          path: |
+            test/*.log
+            test/results.csv
