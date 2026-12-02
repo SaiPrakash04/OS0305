@@ -1,0 +1,22 @@
+# Yosys synthesis for SCL 1.2um (C1D). Placeholders (@...@) are filled in by scripts/run_synth.sh
+read_liberty -lib @LIB@
+read_verilog @RTL@
+hierarchy -check -top @TOP@
+proc
+flatten
+opt
+techmap
+opt
+dfflibmap -liberty @LIB@
+abc -liberty @LIB@
+opt_clean -purge
+
+# tie cells: only used if a constant is left on a net (none expected for OS0305).
+# VERIFY the tie cell/pin names in digital_c1d/verilog/c1d.v before relying on this.
+setundef -zero
+hilomap -hicell VDDCON TIEHI -locell VSSCON TIELO
+opt_clean
+
+tee -o @OUT@/@TOP@_stat.txt stat -liberty @LIB@
+check -assert
+write_verilog -noattr -noexpr @OUT@/@TOP@_sys.v

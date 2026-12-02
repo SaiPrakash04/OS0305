@@ -12,3 +12,4 @@ openlane/runs/
 *.swp
 .DS_Store
 pdk_report.txt
+build/
